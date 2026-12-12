@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#080d0a">
+<title>OFFICIAL AST NAHIT</title>
+<style>
+:root{--bg:#080d0a;--panel:#111b15;--panel2:#15231a;--neon:#39ff88;--muted:#a6b5aa;--line:#26392c;--red:#ff6575}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#14251a 0,#080d0a 48%);color:#f2fff5;font-family:system-ui,Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 15px 40px}.top{display:flex;align-items:center;gap:13px;margin:5px 0 20px}
+.logo{width:52px;height:52px;border:1px solid var(--neon);border-radius:15px;display:grid;place-items:center;color:var(--neon);font-weight:900;font-size:23px;box-shadow:0 0 22px #39ff8822}
+h1{font-size:20px;letter-spacing:1px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.pill{display:inline-block;border:1px solid #286b43;color:var(--neon);border-radius:30px;padding:6px 10px;font-size:10px;margin:3px 0 14px}
+.card{background:linear-gradient(145deg,#142219,#0e1711);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 10px 30px #0003}
+.notice{font-size:12px;line-height:1.55;color:#d4e3d8}.section{font-size:12px;color:var(--neon);font-weight:800;letter-spacing:1.5px;margin:23px 3px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:145px}
+.tool h3{font-size:13px;margin:0 0 7px}.tool p{font-size:11px;color:var(--muted);line-height:1.45;min-height:34px;margin:0 0 12px}
+button{border:0;border-radius:10px;padding:11px 13px;font-weight:800;font-size:11px;background:var(--neon);color:#07120b;cursor:pointer;width:100%}
+button.secondary{background:#1d3023;color:#dfffea;border:1px solid #35543e}
+button.danger{background:#3a2024;color:#ffdce0;border:1px solid #704047}
+input{width:100%;padding:12px;border-radius:10px;background:#08110b;border:1px solid #34513b;color:white;margin:7px 0 10px;outline:none}
+input:focus{border-color:var(--neon)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0b140e;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;color:var(--neon);font-size:19px}.stat span{font-size:10px;color:var(--muted)}
+#logs{font-family:ui-monospace,monospace;font-size:11px;line-height:1.6;color:#a8ffbf;max-height:230px;overflow:auto;white-space:pre-wrap}
+footer{text-align:center;color:#74877a;font-size:10px;padding:24px 0 5px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.tool{min-height:auto}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="logo">AN</div><div><h1>OFFICIAL AST NAHIT</h1><div class="sub">OSINT & BUG SIMULATOR · HTML EDITION</div></div></header>
+<div class="pill">● LOCAL DEMO MODE · V1.0</div>
+<section class="card notice"><b style="color:var(--neon)">SIMULATOR NOTICE</b><br>Semua hasil di aplikasi ini adalah data dummy untuk pembelajaran antarmuka. Aplikasi tidak melacak orang/perangkat, tidak mencari pemilik nomor, tidak mengakses akun, dan tidak mengirim bug atau pesan ke WhatsApp.</section>
+<div class="section">SYSTEM OVERVIEW</div>
+<section class="card"><div class="statrow"><div class="stat"><b id="runs">0</b><span>SIMULATIONS</span></div><div class="stat"><b id="uptime">OK</b><span>LOCAL STATUS</span></div><div class="stat"><b>V1</b><span>VERSION</span></div></div></section>
+<div class="section">OSINT SIMULATOR</div>
+<div class="grid">
+ <article class="tool"><h3>IP LOOKUP</h3><p>Contoh informasi IP dokumentasi, bukan pencarian lokasi nyata.</p><button onclick="run('ip')">RUN DEMO</button></article>
+ <article class="tool"><h3>PHONE FORMAT</h3><p>Validasi format nomor secara lokal tanpa identifikasi pemilik.</p><button onclick="run('phone')">RUN DEMO</button></article>
+ <article class="tool"><h3>USERNAME CHECK</h3><p>Hasil contoh pemeriksaan username tanpa mengakses platform.</p><button onclick="run('username')">RUN DEMO</button></article>
+ <article class="tool"><h3>NETWORK STATUS</h3><p>Simulasi status jaringan dan latency acak.</p><button onclick="run('network')">RUN DEMO</button></article>
+</div>
+<div class="section">BUG ANALYSIS SIMULATOR</div>
+<div class="grid">
+ <article class="tool"><h3>WHATSAPP STATUS</h3><p>Simulasi delay/error lokal. Tidak terhubung ke WhatsApp.</p><button onclick="run('wa')">RUN DEMO</button></article>
+ <article class="tool"><h3>LOADING TEST</h3><p>Animasi proses loading untuk demonstrasi UI.</p><button onclick="run('loading')">RUN DEMO</button></article>
+</div>
+<div class="section">CUSTOM DEMO INPUT</div>
+<section class="card"><label for="demoInput" style="font-size:12px;color:var(--muted)">Masukkan teks contoh (tidak dikirim ke server)</label><input id="demoInput" maxlength="40" placeholder="Contoh: astruy_demo"><button class="secondary" onclick="customDemo()">ANALYZE SAMPLE</button></section>
+<div class="section">ACTIVITY LOG</div>
+<section class="card"><div id="logs">[SYSTEM] OFFICIAL AST NAHIT ready.\n[MODE] Offline dummy-data simulator.</div><button class="danger" style="margin-top:12px" onclick="clearLogs()">CLEAR LOG</button></section>
+<footer>OFFICIAL AST NAHIT<br>DEVELOPER: ASTRUY CODE ID</footer>
+</main>
+<script>
+let count=0;
+const $=id=>document.getElementById(id);
+function log(s){let t=new Date().toLocaleTimeString();$('logs').textContent=`[${t}] ${s}\n`+$('logs').textContent}
+function run(type){
+ count++;$('runs').textContent=count;
+ const r=Math.floor(Math.random()*170)+20;
+ const data={
+  ip:`IP SAMPLE: 192.0.2.${Math.floor(Math.random()*200)+1}\nRegion: Example Region\nProvider: Demo ISP\nStatus: DUMMY DATA`,
+  phone:`Format: DEMO ONLY\nOwner: NOT LOOKED UP\nCountry: NOT DETERMINED\nNo personal data accessed.`,
+  username:`Username: sample_user_${r}\nPlatform checks: DEMO A / DEMO B\nAvailability: UNKNOWN\nNo external platform queried.`,
+  network:`Network: SIMULATED ONLINE\nLatency: ${r} ms (random demo value)\nNo network scan performed.`,
+  wa:`WhatsApp status: SIMULATED\nEvent: DEMO DELAY / ERROR\nImpact: NONE\nNo message sent. No target contacted.`,
+  loading:`Loading animation completed.\nEnvironment: LOCAL BROWSER\nExternal requests: NONE`
+ };
+ log(type.toUpperCase()+" simulation completed");
+ alert(data[type]);
+}
+function customDemo(){let v=$('demoInput').value.trim();if(!v){alert('Masukkan teks contoh terlebih dahulu.');return}count++;$('runs').textContent=count;log('Sample analyzed locally: '+v);alert('SAMPLE ANALYSIS\nInput: '+v+'\nResult: Demo text received.\nNo external lookup performed.')}
+function clearLogs(){$('logs').textContent='[SYSTEM] Log cleared.';log('Ready.')}
+</script></body></html>
